@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 等于一和 g 等于一都在范围内。f 等于零也可代入，但由于 ng 为正，空宿主无法满足箭头前件。",
+      "clause": "finite-graphs",
+      "conclusion": "任意换标号会保留边染色与普通子图包含，因此在这些编号顶点集上成立等价于对所有有限宿主成立。",
+      "definitions": "Fin g 和 Fin f 分别提供 g、f 个编号顶点。SimpleGraph 的无环及对称邻接正是印本导言的有限无向简单图约定。",
+      "dependencies": "有限集的编号只需顶点双射，搬运邻接关系同时搬运边集和保边单射，颜色与副本计数因此都不依赖所选编号。",
+      "hypotheses": "0 < g 使每份 G 至少占一顶点并保证除数合法。0 < n 使 nG 是正个数的复制。对 F 的 f 不添加任何正性假设。",
+      "nonvacuity": "每一组正的 g 和 n 均可将 nG 嵌入 ng 阶完全图。有限 Ramsey 定理遂给出至少一个满足前件的有限 F。",
+      "quantifiers": "任意有限简单图的顶点集可双射到相应的 Fin。先任取 g 与 G，再任取 n、f 与 F，实现了原文对图和复制数的全称范围。",
+      "scope_and_credit": "印本第 187 页导言给出图的约定，第 194 页末问将基本图 G 留作任意有限简单图。五位作者证明的边及三角形特例不能替代这一量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "R 为空图和 R 等于 F 分别实现全蓝、全红。颜色中没有边的顶点依然可用于源副本的孤立点。",
+      "clause": "edge-coloring",
+      "conclusion": "析取左侧表示红色子图含 A，右侧表示蓝色子图含 B。每次染色有其中之一即可满足原文的箭头。",
+      "definitions": "图差 F ∖ R 只取宿主中未染红的边，并保留相同的顶点类型。IsContained 只要求一个保边单射，允许宿主在像内有额外的边。",
+      "dependencies": "此处用简单图的边包含序、同一顶点类型上的图差及普通子图保边单射，将印本的两色边染色直接展开。",
+      "hypotheses": "R ≤ F 保证红边都属于 F 的边集。这里用边而非顶点分配颜色，各颜色的生成子图共享 F 的顶点集。",
+      "nonvacuity": "图差确实给出一对互补边集。每次染色仍有共享的宿主顶点可供嵌入，因此无边目标的染色条件退化为明确的点数条件。",
+      "quantifiers": "每个红边集在宿主顶点集上唯一给出一个满足 R ≤ F 的图。反向将宿主中余下的边全部置蓝，遍历所有红蓝边染色。",
+      "scope_and_credit": "印本第 187 页定义一般的 F → (A,B)。第 194 页最后一句在两个位置都代入 nG，前面的非对角星森林问使用可不同的两个目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c 等于一时积类型给出一份 G 的换标号。若 G 无边，每个纤维仍包含 v 个不同顶点，顶点不交要求继续有效。",
+      "clause": "disjoint-union",
+      "conclusion": "整个积类型的保边单射将不同编号的纤维送到不交顶点集。反过来，可把一族顶点不交副本沿编号合成一个保边单射。",
+      "definitions": "邻接要求副本编号相等且第二坐标在 G 中邻接。该关系对称且无环，fromRel 因此给出各份 G 的不交并。",
+      "dependencies": "积类型区分不同编号的顶点，G 的无环与对称性决定 fromRel 的邻接，IsContained 的单射性将不交性传给宿主。",
+      "hypotheses": "G 可有孤立点或多个连通分支。积类型保留每份 G 的全部顶点，副本数也不依赖 G 是否连通。",
+      "nonvacuity": "c 份 G 一共使用 cv 个顶点。因此在 cv 阶完全图中按每组 v 个顶点分组，便能得到这一普通子图嵌入。",
+      "quantifiers": "第一坐标在 Fin c 中取遍 c 个副本编号，第二坐标在 Fin v 中取遍一份 G 的所有顶点，每一对坐标给出唯一顶点。",
+      "scope_and_credit": "印本第 188 页规定 nG 为 n 份不交副本，第 192 页 Multiple Copies 开头将结论所计副本也置于不交打包语境。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于一时条件为 F → (G,G)。即使任意染色中只能找到一种颜色的目标，前件仍然成立。",
+      "clause": "diagonal-target",
+      "conclusion": "染色前件只保证每次至少一个颜色命中 nG。所问打包结论从 F 的全部边取副本，数量由同一个对角 Ramsey 数决定。",
+      "definitions": "同一个 copies n G 出现在 arrows 的两个实参位置。对角性来自完全相同的目标图和复制数。",
+      "dependencies": "把红蓝颜色互换会交换析取的两个分支而保留箭头。精确的同一图和同一 n 都依赖两个实参共享同一个 copies 表达式。",
+      "hypotheses": "前件仅要求 F 具有对角 Ramsey 箭头性质。F 可以有任意多顶点，可为非完全图，也无需对 Ramsey 性质极小。",
+      "nonvacuity": "取 k 等于 ng，经典有限对角团 Ramsey 定理给出迫使单色 K_k 的完全宿主，因此也迫使同色 nG。",
+      "quantifiers": "给定任意 G、正整数 n 和宿主 F 后，对每种边染色使用同一 nG 检查红色与蓝色两种结果，副本数不随染色或颜色改变。",
+      "scope_and_credit": "五位作者在第 194 页末问将第 192 页的 mG、nH 设为同一个 nG。同页星森林猜想及其边数公式有独立的图、量词和目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 小于 ng 时任何颜色的图都容不下目标顶点，故阈值至少为 ng。即使 G 无边，这个下界仍由单射性给出。",
+      "clause": "vertex-ramsey",
+      "conclusion": "任意 N 点箭头宿主都可加边得到 K_N。完全图本身亦是宿主，故最小的完全宿主阶等于印本所定义的最小宿主顶点数。",
+      "definitions": "顶图 ⊤ 在 Fin N 的任意两相异顶点之间连边，恰为完全图。自然数的 sInf 在集合非空时给出其中的最小元。",
+      "dependencies": "所用等价依靠箭头性质对加边单调。任意完全图染色限制到原宿主仍为合法染色，原有单色副本自然嵌入完全图。",
+      "hypotheses": "实际代入的两个目标都是有 ng 个顶点的有限图。将每个目标嵌入相应完全图，经典有限 Ramsey 定理保证定义所用集合非空。",
+      "nonvacuity": "一个强制单色 ng 阶完全图的完全宿主已满足所求的 nG 箭头，故 sInf 取到实际宿主阶。",
+      "quantifiers": "在所有自然数 N 中筛选 K_N 满足箭头的阶，再对这个非空集合取最小值，每组 A、B 的阈值由各自的目标图决定。",
+      "scope_and_credit": "印本第 187 页将 r 定义为顶点数最小值，并另行定义按边计数的带帽 Ramsey 数，第 194 页末问沿用不带帽的 r。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 n 等于二且 G 为单边，则原文所引公式给出 r 等于五。K₅ 最多容纳两条顶点不交的边，向上取整成三会改变命题。",
+      "clause": "floor-packing",
+      "conclusion": "最后的 IsContained F 用整个宿主检查所有副本，复制数向下取整。因为原问为是非题，证明全称蕴涵或否证它都能完整回答。",
+      "definitions": "由于 g 为正，自然数除法 r / g 等于实数商向下取整。copies q G 的普通子图嵌入恰好是一族 q 个顶点不交副本。",
+      "dependencies": "印本第 188 页最大整数函数约定对应自然数除法。取整方向还可由完全宿主打包恰好消耗 qg 个顶点独立核对。",
+      "hypotheses": "分子是两个 nG 的普通 Ramsey 数，分母是单份 G 的顶点数。打包中的每份副本有 g 个顶点，均在宿主 F 中。",
+      "nonvacuity": "r 至少为 ng，所以商至少为 n。K_r 的顶点可分成这么多组各 g 个，余数少于 g，给出一个达到拟议界的宿主。",
+      "quantifiers": "对每个满足对角箭头的宿主 F，同一结论要求存在由商指定的整族副本。已有更大的一族时任取所需数目即可。",
+      "scope_and_credit": "第 193 页推论 6(a) 与匹配 Ramsey 数公式验证边的情形。第 194 页推论 9 针对三角形，定理 5 的一般下界不足以回答任意 G。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "417040ba08682bd10ef6f369661b7ddd03074973dff31daae134c70fc1e5a719",
+  "repository": "lean4human/L4H-20261215-075242-2F47-DisjointCopiesForcedByDiagonalRamseyGraphs",
+  "reviewer_operation": "site-review-_gjuoIwODHiQD2WJ3SRks0hciCwDazlciqBPGlYZWAE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本第 194 页最后一句明确问同一个 nG 的对角箭头是否强制足量 G 打包。第 187 页给出简单图、二染色和点数 Ramsey 数，第 188 页给出复制与最大整数函数，第 192 页说明所计副本不交。任意有限简单图可编号到 Fin，每个合法红边集唯一确定蓝边，积副本图的保边单射等价于顶点不交打包。有限 Ramsey 定理保证完全宿主阶集合非空，任意宿主可补成同阶完全图，正的分母使自然数除法恰对应向下取整。因此冻结命题的证明给出肯定回答，其否定完整表达一个有限反例，无需另举未固定的阈值或选择判据。",
+  "source_digest": "f90378812465e05eebb677ad3ca69d57dcf8c1321b63095389ec766d819c0c7b",
+  "target_id": "proposition"
+}
