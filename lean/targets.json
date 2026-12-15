@@ -9,5 +9,37 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-075242-2F47-DisjointCopiesForcedByDiagonalRamseyGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9ff48a6273c3eec3a4760508505fcb6f805fed0130d5c55164f5c80958d96867",
+      "source": {
+        "revision": "667f3a798e45fd2995d213a077626b0e5119ed07",
+        "path": "README.md",
+        "sha256": "84035dd5ebc3a8be31f7c062c31de296cccba73a30a4d7049f30ea0c3b89c316",
+        "authors": [
+          "S. A. Burr",
+          "P. Erdős",
+          "R. J. Faudree",
+          "C. C. Rousseau",
+          "R. H. Schelp"
+        ],
+        "locator": "Printed p. 194, Questions, final sentence. The floor notation is defined on p. 188 and copies are identified as disjoint at the start of Multiple Copies on p. 192.",
+        "prior_credit": "Burr, Erdős, Faudree, Rousseau and Schelp asked the diagonal question. Their Corollaries 8 and 9 establish the asserted packing bound for edges and triangles, respectively."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph with at least one vertex, let $n\\ge 1$ be an integer, and let $F$ be a finite simple graph. If $F\\to(nG,nG)$, must $F$ contain at least $\\left\\lfloor r(nG,nG)/|V(G)|\\right\\rfloor$ pairwise vertex-disjoint copies of $G$?",
+          "title": "Vertex-disjoint copies forced by diagonal Ramsey graphs",
+          "value": "The target tests whether every diagonal Ramsey host contains the number of disjoint copies that the least complete Ramsey host contains."
+        },
+        "zh": {
+          "statement": "设 $G$ 是至少有一个顶点的有限简单图，$n\\ge 1$ 为整数，$F$ 是有限简单图。若 $F\\to(nG,nG)$，则 $F$ 是否必然包含至少 $\\left\\lfloor r(nG,nG)/|V(G)|\\right\\rfloor$ 个两两顶点不交的 $G$ 副本？",
+          "title": "对角 Ramsey 图中必有的顶点不交副本",
+          "value": "冻结目标检验普通 Ramsey 数给出的副本数下界是否适用于每一个对角 Ramsey 宿主。"
+        }
+      }
+    }
+  }
 }
