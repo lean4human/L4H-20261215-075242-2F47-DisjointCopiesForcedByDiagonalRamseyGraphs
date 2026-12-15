@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple graph with at least one vertex, let $n\\ge 1$ be an integer, and let $F$ be a finite simple graph.",
+      "id": "finite-graphs",
+      "lean_fragment": "∀ (g : ℕ) (G : SimpleGraph (Fin g)) (n : ℕ) (f : ℕ) (F : SimpleGraph (Fin f)),\n    0 < g → 0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The notation $F\\to(A,B)$ means that every red–blue edge coloring of $F$ contains a red copy of $A$ or a blue copy of $B$.",
+      "id": "edge-coloring",
+      "lean_fragment": "∀ R : SimpleGraph v, R ≤ F → A.IsContained R ∨ B.IsContained (F \\ R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$nG$ 表示 $n$ 个 $G$ 的顶点不交并。",
+      "id": "disjoint-union",
+      "lean_fragment": "SimpleGraph (Fin c × Fin v) :=\n  SimpleGraph.fromRel (fun u w ↦ u.1 = w.1 ∧ G.Adj u.2 w.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若 $F\\to(nG,nG)$",
+      "id": "diagonal-target",
+      "lean_fragment": "arrows F (copies n G) (copies n G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary Ramsey number $r(A,B)$ is the least integer $N$ with $K_N\\to(A,B)$, where $K_N$ is the complete graph on $N$ vertices.",
+      "id": "vertex-ramsey",
+      "lean_fragment": "sInf {N : ℕ | arrows (⊤ : SimpleGraph (Fin N)) A B}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "则 $F$ 是否必然包含至少 $\\left\\lfloor r(nG,nG)/|V(G)|\\right\\rfloor$ 个两两顶点不交的 $G$ 副本？",
+      "id": "floor-packing",
+      "lean_fragment": "(copies (vertexRamsey (copies n G) (copies n G) / g) G).IsContained F",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0893d591e39a6ca656b55b2a64bd4f660b26c0b",
+  "reading": {
+    "en": {
+      "contribution": "The bilingual statement and Lean target formalize the authors’ final question as a universal implication. Its negation asks for a finite counterexample to the packing bound.",
+      "credit": "S. A. Burr, P. Erdős, R. J. Faudree, C. C. Rousseau and R. H. Schelp posed the question in their 1978 paper. Their Corollaries 8 and 9 concern the matching and triangle cases of the bound.",
+      "motivation": "The least complete diagonal Ramsey host accommodates as many disjoint copies as its vertex count permits. The question asks whether every host with the same coloring property attains that packing bound.",
+      "statement": "Let $G$ be a finite simple graph with at least one vertex, let $n\\ge 1$ be an integer, and let $F$ be a finite simple graph. If $F\\to(nG,nG)$, must $F$ contain at least $\\left\\lfloor r(nG,nG)/|V(G)|\\right\\rfloor$ pairwise vertex-disjoint copies of $G$?",
+      "title": "Vertex-disjoint copies forced by diagonal Ramsey graphs"
+    },
+    "zh": {
+      "contribution": "双语题面与 Lean 目标把末问写成全称蕴涵。其否定要求存在一个满足染色条件、却达不到副本数下界的有限反例。",
+      "credit": "S. A. Burr、P. Erdős、R. J. Faudree、C. C. Rousseau 和 R. H. Schelp 在一九七八年的论文中提出此问。文中推论八和九分别讨论匹配和三角形的情形。",
+      "motivation": "最小的完全 Ramsey 宿主可以按顶点数分组，达到题目提出的副本数。原问检验具有同样染色性质的每个宿主是否都达到这个下界。",
+      "statement": "设 $G$ 是至少有一个顶点的有限简单图，$n\\ge 1$ 为整数，$F$ 是有限简单图。若 $F\\to(nG,nG)$，则 $F$ 是否必然包含至少 $\\left\\lfloor r(nG,nG)/|V(G)|\\right\\rfloor$ 个两两顶点不交的 $G$ 副本？",
+      "title": "对角 Ramsey 图中必有的顶点不交副本"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-075242-2F47-DisjointCopiesForcedByDiagonalRamseyGraphs",
+  "review_scope": {
+    "boundary_cases": "n 等于一在量词范围内。无边的 g 点图允许出现，此时最小宿主阶为 ng。若 f 小于 ng，顶点单射无法存在，染色前件不成立。",
+    "correspondence": {
+      "conclusion": "对阈值顶点数除以 G 的顶点数向下取整，整个 F 含有至少这么多个两两顶点不交的 G 副本，副本按普通子图理解。",
+      "correspondence": "有限图可重标号到 Fin，红边集对应 R ≤ F。保边单射从积类型的整个副本图进入 F，恰好表达所有所需副本同时存在且顶点互异。",
+      "definitions": "copies 用第一坐标划分顶点集，arrows 用红色生成子图与蓝色剩余边表达二染色，vertexRamsey 在完全图的自然数阶上取最小阈值。",
+      "hypotheses": "G 与 F 为任意有限简单图，G 至少一顶点，n 为正整数。F 的每一种红蓝边染色都至少在一种颜色中含有 n 个顶点不交的 G。",
+      "reviewer": "site-review-_gjuoIwODHiQD2WJ3SRks0hciCwDazlciqBPGlYZWAE",
+      "scope": "冻结目标判定末问的完整全称断言。证明给出肯定答复，否证给出满足箭头而缺少指定数量副本的宿主。第 192 页的一般双色目标与第 194 页第一问均有各自的范围。",
+      "source_statement": "印本第 194 页 Questions 末句依次给出对角箭头和副本数。印本第 187–188 页定义箭头、点数 Ramsey 数、nG 和向下取整，第 192 页明确讨论不交副本数。"
+    },
+    "dependencies": "语义对应使用 Mathlib 的简单图、保边单射、图差和自然数运算，以及经典有限 Ramsey 定理。题仓 CI 负责 Lean elaboration 与验收。",
+    "domains": "g、n、f 为自然数，Fin g 与 Fin f 只给有限顶点集编号。G 和 F 可不连通，可有孤立点，F 的大小由全称量词覆盖。",
+    "nonvacuity": "取一个足以强制单色 ng 阶完全图的有限完全图，就能强制单色 nG。最小的这种 nG Ramsey 宿主本身恰好能打包向下取整后所需的副本数。",
+    "preparer": "site-publication-d0893d591e39a6ca656b55b2a64bd4f660b26c0b",
+    "reviewer": "site-review-_gjuoIwODHiQD2WJ3SRks0hciCwDazlciqBPGlYZWAE",
+    "source_sha256": "f90378812465e05eebb677ad3ca69d57dcf8c1321b63095389ec766d819c0c7b",
+    "target_digest": "9ff48a6273c3eec3a4760508505fcb6f805fed0130d5c55164f5c80958d96867"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. A. Burr",
+      "P. Erdős",
+      "R. J. Faudree",
+      "C. C. Rousseau",
+      "R. H. Schelp"
+    ],
+    "locator": "Printed p. 194, Questions, final sentence. The floor notation is defined on p. 188 and copies are identified as disjoint at the start of Multiple Copies on p. 192.",
+    "path": "README.md",
+    "prior_credit": "Burr, Erdős, Faudree, Rousseau and Schelp asked the diagonal question. Their Corollaries 8 and 9 establish the asserted packing bound for edges and triangles, respectively.",
+    "revision": "d0893d591e39a6ca656b55b2a64bd4f660b26c0b",
+    "sha256": "f90378812465e05eebb677ad3ca69d57dcf8c1321b63095389ec766d819c0c7b"
+  },
+  "source_digest": "f90378812465e05eebb677ad3ca69d57dcf8c1321b63095389ec766d819c0c7b",
+  "sources": {
+    "README.md": {
+      "sha256": "f90378812465e05eebb677ad3ca69d57dcf8c1321b63095389ec766d819c0c7b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def copies {v : ℕ} (c : ℕ) (G : SimpleGraph (Fin v)) :\n    SimpleGraph (Fin c × Fin v) :=\n  SimpleGraph.fromRel (fun u w ↦ u.1 = w.1 ∧ G.Adj u.2 w.2)\n\nprivate def arrows {v a b : Type} (F : SimpleGraph v)\n    (A : SimpleGraph a) (B : SimpleGraph b) : Prop :=\n  ∀ R : SimpleGraph v, R ≤ F → A.IsContained R ∨ B.IsContained (F \\ R)\n\nprivate noncomputable def vertexRamsey {a b : Type}\n    (A : SimpleGraph a) (B : SimpleGraph b) : ℕ :=\n  sInf {N : ℕ | arrows (⊤ : SimpleGraph (Fin N)) A B}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (g : ℕ) (G : SimpleGraph (Fin g)) (n : ℕ) (f : ℕ) (F : SimpleGraph (Fin f)),\n    0 < g → 0 < n → arrows F (copies n G) (copies n G) →\n      (copies (vertexRamsey (copies n G) (copies n G) / g) G).IsContained F\n",
+    "state": "preparing",
+    "target_digest": "9ff48a6273c3eec3a4760508505fcb6f805fed0130d5c55164f5c80958d96867"
+  },
+  "target_id": "proposition"
+}
